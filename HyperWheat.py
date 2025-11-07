@@ -96,7 +96,6 @@ class HyperspectralApp:
         self.draw_placeholder_boxes()
 
     def draw_placeholder_boxes(self):
-        """Draws white placeholder boxes with no labels (startup view)."""
         for widget in self.canvas_frame.winfo_children():
             widget.destroy()
         fig, axes = plt.subplots(PCA_COMPONENTS + 1, 1, figsize=(5, 10))
@@ -164,7 +163,6 @@ class HyperspectralApp:
         except Exception as e:
             messagebox.showerror("Error", f"Prediction failed:\n{e}")
             self.draw_placeholder_boxes()
-
 
 if __name__ == "__main__":
     root = tk.Tk()
